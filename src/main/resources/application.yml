@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: albums-webflux
+  r2dbc:
+    url: r2dbc:postgresql://localhost:5432/postgres
+    username: ${USERNAME}
+    password: ${PASSWORD}
+  sql:
+    init:
+      mode: always        # runs schema.sql on startup (idempotent)
+
+app:
+  etl:
+    enabled: true
+    mode: backpressure    # backpressure (Task 3) | simple (Task 1 baseline)
+    batch-size: 20
+    source-url: https://jsonplaceholder.typicode.com
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{20} - %msg%n"
+  level:
+    com.example.albums: INFO
