@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: albums-postgres
+    environment:
+      POSTGRES_DB: albums
+      POSTGRES_USER: albums
+      POSTGRES_PASSWORD: albums
+    ports:
+      - "5432:5432"
+    volumes:
+      - albums-data:/var/lib/postgresql/data
+
+volumes:
+  albums-data:
